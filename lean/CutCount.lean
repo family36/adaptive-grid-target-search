@@ -12,7 +12,7 @@ import Mathlib.Tactic.Ring
 
 For either word, weight a switch by 2⁻²⁰. The sum over the possible first
 letters of a nonempty tail contributes one unchanged letter and at most 128
-changes. This is the generating function bound in §5, evaluated recursively.
+changes. This is the generating function bound in §4.1, equation (13), evaluated recursively.
 -/
 
 open R0067

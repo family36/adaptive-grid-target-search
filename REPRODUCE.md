@@ -5,6 +5,9 @@ have a Git checkout, use `git archive` on the intended commit and extract
 it into a new directory. Run the following commands in order from its
 root in a Linux shell. Use Python 3.11 or later with the standard library.
 Keep all output in unused sibling directories. Avoid spaces in the paths.
+The Windows environment in the [paper notes](paper/REPRODUCE.md)
+describes the original PDF build. The Linux commands below rebuild
+that PDF and check it byte for byte before compiling the Lean proofs.
 
 ## Check the input files
 

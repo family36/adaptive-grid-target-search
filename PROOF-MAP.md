@@ -15,11 +15,19 @@ their expanded statements. Names below are in `Cutoff` unless otherwise indicate
 real $0<\delta\le 1/2$ and integer $2^{56}\le K\le(2^{49}n)^{1/(1+\delta)}$.
 The threshold `limit` is $L=c_3nK^{1+\delta}$ with $c_3=2^{-52}$. The upper
 endpoint in (18) agrees because $N/(8c_3\sqrt N)=2^{49}n$.
+The statements retain Leonard's even board size and obstacle budget.
+The probability estimate in §4.2 uses the lower bound on the size of
+the actual draw set, even if the obstacle budget has slack.
 
 To apply either result to a strategy, you must supply a probability space
 and a [`Process`](lean/CutSpec.lean), identify the full information available
 immediately before each draw and prove `Valid` for those records. Lean takes
-this correspondence as input.
+this correspondence as input. In particular, `Valid.randomness` checks
+`disclosed k ≤ pre k`. You must show that the information you supply
+accounts for all private randomness revealed by then. If the strategy
+is specified only almost surely, you can first restrict the probability
+space and its information sets to a measurable set of full probability
+on which the records are valid.
 
 - **Walk.** The initial information $\mathcal I$ determines the obstacles
   ($|B_0|\le N/8$) and start. Both may be random in Lean, so §5 can
@@ -62,6 +70,9 @@ and assigns each board point to its tile's lower left corner.
 [`separate`](lean/CutSep.lean) normalizes area only on pieces above $N/16$.
 [`PlanarSeparator.planar_separator_induce`](lean/pool/src/LeanPool/PlanarSeparator/PlanarSeparator/Separator.lean)
 gives the $6\sqrt v$ bound used in (9) for a piece of $v$ vertices.
+The weighted separator theorem in §3.2 allows disconnected pieces.
+In Lean, `IsPlane` includes connectivity of the ambient graph. The
+induced piece being split need not itself be connected.
 Each side has at most $2/3$ of the parent's area. Seven levels and at most
 127 splits give 128 colors and a separator of size $z<2^{-15}K$.
 
@@ -127,3 +138,17 @@ as in [`Process.IsM.early_eq_blocked` and `MClaim.blocked_dichotomy`](lean/CutBl
 **Outside the formalization** are the illustrative serpentine example
 in §2, the online Snake lower bound in §6 and the alternative proof in
 Appendix A.
+
+## A detail of the hand argument in §6
+
+Fix a window and a group index $j$. Split $S_j$ by the move after
+which the group starts. At each possible move, the start event $S$
+is known before the next draw. Off $S$, use a search with a fixed
+start, no obstacles and a voluntary stop before its first draw.
+On $S$, use the group from the paper. Its initial information includes
+the window history $\mathcal H$ and the decision to start. Thus Theorem 1
+and the tower property give
+$\Pr(E_{j+1}\cap S\mid\mathcal H)\le q\Pr(S\mid\mathcal H)$.
+The start events are disjoint and cover $E_{j+1}$, so summing gives
+the inequality in “Meals per window”. This argument can be made on
+the full-probability set of legal games that fill the board.
