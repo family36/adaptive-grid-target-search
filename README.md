@@ -2,7 +2,7 @@
 
 **Keita Yamamoto** · Preprint v1.0.0 · Not peer reviewed
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean proofs](lean/Cutoff.lean)
+[Read the paper](paper/main.pdf) · [Version DOI 10.5281/zenodo.25843795](https://doi.org/10.5281/zenodo.25843795) · [LaTeX source](paper/main.tex) · [Lean proofs](lean/Cutoff.lean)
 
 ## In plain words
 
@@ -63,8 +63,15 @@ has not individually verified every proof step or calculation.
 ## Files and citation
 
 Follow [REPRODUCE.md](REPRODUCE.md) to check the [file list](SHA256SUMS),
-rebuild the PDF and compile the proofs. Use [CITATION.cff](CITATION.cff)
-to cite this preprint and specify version 1.0.0. The [license](LICENSE)
-covers the paper and documentation under CC BY 4.0 and original code
+rebuild the PDF and compile the proofs. The [v1.0.0 release](https://github.com/family36/adaptive-grid-target-search/releases/tag/v1.0.0)
+includes the PDF and source archives.
+
+**Suggested citation**
+
+Keita Yamamoto (2026). *Short completions in adaptive target search on a grid*
+(Version 1.0.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25843795](https://doi.org/10.5281/zenodo.25843795)
+
+See [CITATION.cff](CITATION.cff) for the citation metadata.
+The [license](LICENSE) covers the paper and documentation under CC BY 4.0 and original code
 and proofs under MIT. The included Lean Pool sources retain their
 [Apache 2.0 license](lean/pool/src/LICENSE) and [notice](lean/pool/src/NOTICE).
