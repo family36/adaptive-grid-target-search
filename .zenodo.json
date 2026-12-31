@@ -1,0 +1,22 @@
+{
+  "title": "Short completions in adaptive target search on a grid",
+  "creators": [
+    {
+      "name": "Yamamoto, Keita"
+    }
+  ],
+  "description": "<p>A simple path on a square grid must reach each target before the next draw. Targets are drawn uniformly from large sets of unused vertices that may depend on the entire search history. Even if the search can stop after seeing a draw, the probability of both completing the search and taking a short route falls exponentially in the number of targets under the stated bounds. The proof uses planar separators. Applications include a geometric dichotomy for searches that stop only at blocked draws and a lower bound on expected playing time in online Snake.</p><p>This archive contains the preprint (paper/main.pdf), LaTeX sources, Lean proofs and reproduction scripts. Lean checks the short-completion bound and the geometric dichotomy. The application to online Snake is proved by hand. The preprint was prepared with AI assistance and has not been peer reviewed. The paper and documentation are licensed under CC BY 4.0. Original code and Lean proofs are licensed under MIT. The bundled Lean Pool sources retain their Apache-2.0 license and notices.</p>",
+  "keywords": [
+    "adaptive search",
+    "self-avoiding paths",
+    "planar separators",
+    "online Snake",
+    "Lean"
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "publication_date": "2026-12-31"
+}
