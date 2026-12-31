@@ -1,0 +1,455 @@
+\section{A second proof for M using convex position}\label{sec:supplement}
+
+We give an independent proof of Corollary~\ref{cor:M}. In the notation of
+process M, we prove
+\begin{equation}\label{sup:goal}
+  \Pr(\sigma=K,\ \tau_\sigma<L\mid\mathcal I)
+       \le 2^{1-15K/16},\qquad L=c_3 nK^{1+\delta},\qquad c_3=2^{-52}
+\end{equation}
+almost surely. Here $n$ is positive and even, $N=n^2\ge 2^{128}$,
+$0<\delta\le 1/2$, and $2^{56}\le K\le (2^{49}n)^{1/(1+\delta)}$.
+For each set of $m$ distinct cells we fix a list of at most $2^m$
+assignments to points on a parabola before the arrival order is known.
+The assignment used can depend on the path. We count orders for each
+assignment and sum the probabilities over the entire list.
+
+\subsection{Placing cell labels on a parabola}\label{sup:geometry}
+
+Partition each coordinate set $\{1,\ldots,n\}$ into nonempty integer
+intervals. Call their Cartesian products \emph{cells}. A bend is a change
+of direction in the interior of an edge of a polygonal drawing. Turns at
+graph vertices cost no bends. Throughout this appendix a \emph{simple
+polygonal drawing} of a path traces an injective polygonal arc. Edges
+meet only at shared endpoints of consecutive edges.
+
+\begin{lemma}\label{sup:placement}
+Fix the partition and a set of $m\ge 2$ cells. There is a list of at
+most $2^m$ bijections from this set to
+\[
+  P_m=\{(i,i^2):1\le i\le m\}
+\]
+with the following property. Take a vertex-simple grid path starting
+outside the selected cells and designate one arrival in each of them.
+If $B$ edges of the grid path change cells, then for some listed bijection
+the path joining the labels in arrival order has a simple polygonal
+drawing at the assigned positions with at most $4B$ bends in total.
+\end{lemma}
+
+\begin{proof}
+\emph{A common boundary.}
+Replace each integer interval from $a$ to $b$ by the real interval
+$[a-1/2,b+1/2]$. In each resulting rectangle move all four sides
+inward by $1/8$ to obtain a closed \emph{core}. All grid points of
+the cell lie strictly inside. Order all cells row by row, starting at
+the bottom left and reversing the horizontal direction at each new row.
+Connect the cores of each consecutive pair by a rectangular bridge.
+For a shared vertical side at $x=h+1/2$ with lowest integer ordinate $a$,
+use
+\[
+  [h+3/8,h+5/8]\times[a+1/8,a+1/4].
+\]
+Interchange the coordinates for a horizontal side.
+
+Even a cell one grid point wide has core width at least $3/4$, and the
+bridge ends lie strictly between the corners of the sides they meet.
+Each bridge touches only its two incident cores. Neither coordinate of
+any bridge point is an integer, so the bridges miss every grid edge.
+Parallel bridges lie in separate gaps or at disjoint positions along a
+gap. Perpendicular bridges are disjoint since the fractional parts in
+one coordinate lie in $[3/8,5/8]$ and $[1/8,1/4]$, respectively.
+Adding the next bridge and core replaces a boundary segment by the two
+longitudinal sides of the bridge and the exposed boundary of the new
+core. This replacement arc meets the old boundary only at its ends.
+Induction thus gives a simple closed polygonal boundary $C$.
+
+\emph{The list.}
+Each core loses one or two open attachment segments from its perimeter,
+leaving at most two intervals on $C$. Orient $C$ counterclockwise and
+cut it at a fixed interior point of an exposed side of the first bridge.
+This orders the intervals without splitting any of them. For each selected
+cell choose one of its intervals. Assign the cells, in the order of those
+intervals, to the points of $P_m$ in increasing abscissa. These are all
+the bijections on the list. The points are in convex position, since each tangent to
+the parabola leaves the other points strictly on one side.
+
+\emph{Marking the entrances.}
+Draw the grid path with unit segments. It is a simple arc since two
+intersecting grid edges must share a grid vertex. An edge within a
+cell stays inside its core. An edge changing cells crosses $C$ twice,
+once on leaving the old core and once on entering the new one. The
+$2B$ crossings are distinct, transverse, and away from corners and bridges.
+
+For each designated arrival take the maximal consecutive run of
+vertices in its cell that contains it. The run has an entering edge
+because the starting cell is excluded. Mark the crossing where this
+edge enters the destination core. A previous passage through the same
+cell is immaterial, as are other arrivals in this run. The selected
+runs are disjoint, so the marks occur along the path in arrival
+order. Choosing the interval containing each mark gives a listed
+bijection, since each chosen interval contains just one mark.
+
+\emph{Redrawing the arcs.}
+Keep the portion from the first mark to the last and retain all its
+intersections with $C$, including both ends. Write $q\le 2B$ for their
+number. Give them distinct real abscissae in the linear order on $C$,
+keeping the integers already assigned to the marks. The remaining
+abscissae fit in the intervening open intervals or beyond the extreme
+marks. Move each intersection to $(x,x^2)$ at its assigned abscissa.
+
+The open arcs between consecutive intersections along the path lie on
+one side or the other of $C$. Two arcs on the same side have disjoint
+endpoint sets by transversality. Their endpoints cannot alternate on
+$C$. Indeed, on either side, adding the point at infinity for the
+exterior, one arc cuts the disk into two parts by the Jordan curve
+theorem. Alternating ends of the other arc would lie on opposite parts
+of the boundary. Thus on each side the closed abscissa intervals of
+arcs are disjoint or strictly nested.
+
+Draw the interior arcs above the parabola and the exterior arcs below,
+processing shorter intervals first on each side. On $[u,v]$ use the two
+segments given by
+\[
+  y=(u+v)x-uv\ \pm H\min\{x-u,v-x\}.
+\]
+The chord exceeds $x^2$ by $(x-u)(v-x)$, so $H>v-u$ puts the open arc
+strictly on the required side for the corresponding sign. Over the
+finite union of previously drawn intervals nested inside $[u,v]$, the
+minimum in the formula is bounded away from zero whenever this union is
+nonempty. A sufficiently large $H$ puts the new arc above all such
+arcs for the plus sign and below all of them for the minus sign.
+Disjoint intervals cause no intersections. Opposite sides can meet only
+at a shared endpoint of consecutive arcs. This gives a simple drawing,
+with no edge passing through a nonincident vertex. Each arc contributes
+one bend and each unmarked intersection contributes at most one more.
+The total is at most $(q-1)+(q-m)=2q-m-1\le 4B$.
+\end{proof}
+
+\subsection{Counting orders at fixed positions}\label{sup:counting}
+
+For any fixed bijection of $m$ labels to $P_m$, let $U(m,b_*)$ count
+undirected paths through all labels admitting a simple polygonal drawing
+at those positions with at most $b_*\ge 0$ bends. We count labeled edge
+sets, regardless of how many drawings realize each. The probability
+argument will use a bound of the form
+\begin{equation}\label{sup:generic}
+  U(m,b_*)\le [2^A(1+b_*/m)]^m .
+\end{equation}
+We prove an explicit bound directly. The relation to earlier encoding
+results is discussed in Section~\ref{sup:gordon}. Write $\lg=\log_2$.
+
+\begin{proposition}\label{sup:orders}
+For $m\ge 2$ and any such bijection, the number of orders, counting
+both directions of traversal of each admissible path, is at most
+\[
+  [2^{28}(1+b_*/m)]^m .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Two paths on the intersections.}
+Superimpose an oriented drawing with $\beta\le b_*$ bends on the full
+parabola $y=x^2$. Each straight segment meets it at most twice. Taking
+every distinct intersection as a vertex, including tangencies and the
+$m$ labeled points, gives a vertex count $w$ with
+\[
+  m\le w\le 2(m-1+\beta)\le W,\qquad W=2(m+b_*).
+\]
+Consecutive intersections along the parabola and along the drawing
+give two paths through all $w$ vertices. Discard the two infinite
+tails of the parabola. The union is a plane multigraph, with any bends
+off the parabola forming part of its edge shapes. Merge parallel edges
+only when applying a separator theorem. We call the labeled vertices
+marks. Their order along the parabola from left to right is known.
+We want to recover their order along the oriented drawing.
+
+\emph{Prescribing the number of marks on each side.}
+In any induced subgraph on $v>0$ vertices we can partition the vertices
+into left and right parts with any prescribed number of marks on the
+left. For each of the two paths $P$ the partition can simultaneously
+ensure
+\begin{equation}\label{sup:split}
+  \#\{\text{edges of }P\text{ between the two parts}\}\le 32\sqrt v .
+\end{equation}
+Indeed, the planar separator theorem \cite[Corollary~2, p.~183]{LT}
+partitions the vertices into
+$A_0,A_1,S$ with no edge between $A_0$ and $A_1$,
+$|A_i|\le 2v/3$ and $|S|\le\sqrt{8v}$. This applies also to disconnected
+graphs. Take $A_0,A_1$ and then the singletons of $S$ as successive
+blocks. Send whole blocks to the left until the quota is attained or
+the next block would exceed it. In the latter case split just that
+block recursively to fill the remaining quota. It must be one of the
+$A_i$. Send all later blocks to the right. Quotas of zero or all marks
+can be met immediately.
+
+Every cut edge other than those internal to the recursively split
+block meets $S$. Each path has degree at most
+two at each vertex. As there is only one descending chain of blocks,
+the number of cut edges per path is bounded by
+\[
+  2\sqrt{8v}\sum_{j\ge 0}(2/3)^{j/2}
+     =\frac{2\sqrt 8}{1-\sqrt{2/3}}\sqrt v<32\sqrt v .
+\]
+
+\emph{Recording successive splits.}
+Use the common depth
+\[
+  D=\max\{0,\lfloor\lg(m^2/(2^{22}W))\rfloor\}.
+\]
+Starting with all vertices at depth zero, split every node above depth
+$D$ by \eqref{sup:split}, sending $\lfloor a/2\rfloor$ of its $a$ marks
+left and $\lceil a/2\rceil$ right. Since $2^D\le m$, every node has
+marks and the number at each node is known in advance. At a given depth
+the nodes partition the vertices. We use induced subgraphs throughout,
+without adding edges over omitted portions of either path. By
+Cauchy--Schwarz, at depth $i<D$ the number of edges of either path
+first cut at this depth is at most
+\[
+  \sum_{\text{nodes at depth }i}32\sqrt{v_{\rm node}}
+       \le 32\sqrt{2^iW}.
+\]
+
+For each path and each node at depth $d<D$, read its marks in their
+original order along that path, recording the destination child by a
+zero or a one. Replace this word by its successive differences modulo
+two, taking the previous bit to be zero at the start of each node.
+Concatenate the difference words from left to right at depth $d$.
+The result is a word of length $m$, with known block lengths, so the
+operation is reversible.
+
+Suppose consecutive marks in one node's list go to different children.
+Follow the original path between these marks and charge the change to
+the first directed edge leaving the first mark's child. This edge was
+cut at some depth from $0$ to $d$. Within one node the relevant path
+portions are edge-disjoint. Across nodes these portions may overlap,
+but the tail of the charged edge identifies the depth-$d$ node making
+the charge. Hence the same edge is charged at most once at this depth
+on this path. Allowing one initial bit per node, the difference word
+has at most
+\[
+  2^d+\sum_{i=0}^{d}32\sqrt{2^iW}\le 112\sqrt{2^dW}
+\]
+ones, since $2^d\le W$ and $1+32/(1-2^{-1/2})<112$.
+
+\emph{Cost of the words.}
+For $D>0$ we have $2^DW\le m^2/2^{22}$. With $j=D-d\ge 1$ the
+fraction of ones in each word is at most
+\[
+  \frac{112}{2^{11}}2^{-j/2}\le x_j,\qquad x_j=2^{-4-j/2}.
+\]
+For $0<x\le 1/2$ there are at most $2^{m h_2(x)}$ binary words of
+length $m$ with at most $mx$ ones, where
+$h_2(x)=-x\lg x-(1-x)\lg(1-x)$. Indeed, under independent Bernoulli
+trials of parameter $x$, each such word has probability at least
+$x^{mx}(1-x)^{m(1-x)}$. Using $h_2(x)\le x\lg(e/x)$ and
+$r=2^{-1/2}$, the logarithm of the number of choices for both paths
+at all depths is at most
+\[
+  2m\sum_{j=1}^D h_2(x_j)
+  \le \frac{2m}{16}\left((4+\lg e)\frac{r}{1-r}
+                         +\frac{r}{2(1-r)^2}\right)<3m .
+\]
+Here $\lg e<3/2$, $r/(1-r)<5/2$ and $r/(2(1-r)^2)<9/2$ suffice.
+For $D=0$ there are no words to record.
+
+\emph{Leaf permutations and decoding.}
+Even when $D=0$, we have $2^D>m^2/(2^{23}W)$, so each leaf has at most
+\[
+  \left\lceil m/2^D\right\rceil\le 2^{23}W/m+1\le 2^{24}W/m
+\]
+marks. Record the permutation from parabola order to drawing order
+within each leaf. The product of the factorials of the leaf sizes in
+marks is at most $(2^{24}W/m)^m$.
+
+Starting with the fixed parabola order, distribute the marks down the
+tree according to the decoded words for the parabola, preserving order
+within each child. Apply the leaf permutations. Now work upwards,
+merging the two child lists at each node by taking the next mark from
+the child specified by each successive bit of the drawing word.
+This recovers the oriented order at the root without knowing the
+separators, the unmarked vertices, $w$, $\beta$, or the bend positions.
+Multiplying the numbers of choices directly gives at most
+\[
+  2^{3m}(2^{24}W/m)^m=[2^{28}(1+b_*/m)]^m
+\]
+orders, with no rounding of separate code lengths.
+\end{proof}
+
+\subsection{From orders to sequential draws}\label{sup:probability}
+
+Recall that in M a vertex-simple path on $V=\{1,\ldots,n\}^2$ takes
+horizontal and vertical unit steps from $p_0$ and avoids $B_0$, with
+$|B_0|\le N/8$. The initial information
+$\mathcal I$ specifies $p_0$ and $B_0$. Given the full history just
+before draw $k+1$, including the adaptive choice of $F_k$, the target
+$a_{k+1}$ is uniform on $F_k$, a set of at least $N/4$ unvisited
+unobstructed vertices. A draw unreachable from the current vertex
+through the unused unobstructed vertices stops the process at
+$\sigma=k$. Otherwise the path must reach the target without
+anticipating future draws. There are no redraws or voluntary stops.
+Completion gives $\sigma=K$, and $\tau_\sigma$ counts edges through
+the last arrival, with $\tau_0=0$.
+
+For the moment take $c>0$, $K\ge 10$, $n\ge 160\sqrt K$ and
+$0<\delta\le 1/2$. Put
+\[
+  E_c=\{\sigma=K,\ \tau_\sigma<c nK^{1+\delta}\},\qquad
+  m=\lfloor K/2\rfloor\ge 2K/5 .
+\]
+Write $\Pr_{\mathcal I}$ for probability conditional on $\mathcal I$.
+We keep the constant $A\ge 0$ in \eqref{sup:generic} as a parameter.
+
+\paragraph{Averaging over the partition.}
+For this proof use
+\[
+  b=\left\lfloor\frac{n}{32\sqrt K}\right\rfloor,\qquad
+  \frac{n}{40\sqrt K}\le b\le\frac{n}{32\sqrt K},
+\]
+where the quantity being rounded down is at least five. Independently
+of the entire process take $s=(s_x,s_y)$ with independent uniform
+coordinates in $\{0,\ldots,b-1\}$. On each axis cut between $i$ and
+$i+1$ whenever $1\le i<n$ and $i$ is congruent to the corresponding
+coordinate of $s$ modulo $b$. Each cell has at most $b^2$ vertices,
+and the number $R$ of cells satisfies
+\[
+  R\le(n/b+2)^2\le (40\sqrt K+2)^2\le 2^{11}K .
+\]
+Fix a realization in $E_c$. Each grid edge changes cells with probability
+$1/b$ over $s$, so the mean number of such edges is
+\[
+  \E_s B=\tau_\sigma/b<40cK^{3/2+\delta}\le 40cK^2.
+\]
+Thus at least half the shifts have $B\le 80cK^2$. Integrating gives
+\begin{equation}\label{sup:shift}
+  \Pr_{\mathcal I}(E_c)
+    \le 2\Pr_{\mathcal I}(E_c,\ B\le 80cK^2).
+\end{equation}
+The probability on the right includes the shift. We bound it uniformly
+for each fixed shift, so the number of shifts will contribute no factor.
+
+\paragraph{Hits and repeats.}
+Fix $s$. Whenever draw $k+1$ takes place, the conditional probability
+just before that draw of hitting a specified cell $Q$ is
+\[
+  \frac{|F_k\cap Q|}{|F_k|}\le 4b^2/n^2
+     \le \frac{1}{256K}=p .
+\]
+Here $Q$ may be chosen from the information then available. Call a draw
+a repeat if it falls in the starting cell or in any previous target
+cell. The conditional probability of a repeat is at most
+$(k+1)p\le 1/256$. A cell merely traversed by the path does not thereby
+enter this list.
+
+At prescribed draw indices we can multiply these upper bounds for the
+probability that the draws occur and meet their respective requirements.
+Indeed, on reaching the last specified draw, all earlier requirements
+are known. Conditional expectation bounds its contribution by its
+pre-draw bound times the probability of reaching this draw with the
+earlier requirements met. Drop the condition of reaching this draw
+and iterate backwards. Branches stopping before a required draw
+contribute zero to the event requiring it. This argument never
+conditions on eventual completion or on a choice of cells made later.
+
+On completion with fewer than $m$ distinct target cells outside the
+starting cell, at least $\lceil K/2\rceil$ draws were repeats. Summing
+over choices of repeat indices bounds the probability of this case by
+\begin{equation}\label{sup:repeat}
+  2^K(1/256)^{\lceil K/2\rceil}\le 2^{-3K}.
+\end{equation}
+
+\paragraph{Distinct target cells.}
+In the remaining case choose one arrival from each of $m$ distinct
+cells other than the starting cell. On $B\le 80cK^2$,
+Lemma~\ref{sup:placement} gives a drawing with bend budget
+$b_*=320cK^2$. The choice of arrivals can depend on the whole
+outcome because we sum over the following list formed in advance.
+\[
+\begin{array}{ll}
+  \text{Data} & \text{Number of choices, at most}\\[2pt]
+  \text{Set of arrival indices in }\{1,\ldots,K\} & 2^K\\
+  \text{Set of cell labels} & 2^{14m}\\
+  \text{Assignment to }P_m & 2^m\\
+  \text{Undirected labeled path} & [2^A(1+b_*/m)]^m\\
+  \text{Direction of traversal} & 2
+\end{array}
+\]
+The cell count uses $\binom Rm\le(eR/m)^m$ and
+$e(5/2)2^{11}<2^{14}$ when $R\ge m$. For $R<m$ this case is empty.
+We allow the factor two for direction even when applying
+Proposition~\ref{sup:orders}, which already counts orientations.
+Each entry of the resulting list specifies a unique cell for each of
+the $m$ draw indices, in increasing order. The probability of the
+required hits is at most $p^m$. We may drop all further constraints,
+including avoidance of the starting cell in the selection. Neither the
+starting vertex nor the arrival times need to be encoded.
+
+Combining the list with \eqref{sup:repeat} and then averaging as in
+\eqref{sup:shift} gives
+\begin{equation}\label{sup:estimate}
+\begin{aligned}
+  \Pr_{\mathcal I}(E_c)
+  &\le 2\left[2^{-3K}+2^{1+K}
+      \left\{2^{A+7}\frac{1+b_*/m}{K}\right\}^{m}\right]\\
+  &\le 2\left[2^{-3K}+2^{1+K}
+      \left\{2^{A+7}(K^{-1}+800c)\right\}^{m}\right].
+\end{aligned}
+\end{equation}
+Here $7=14+1-8$ and $b_*/m\le 800cK$. If the last expression in braces
+is at most $2^{-7}$, the second term inside the square brackets is at
+most $2^{1-9K/5}$ by $m\ge 2K/5$. For $K\ge 10$ each term is then at
+most $2^{-1-15K/16}$, giving
+\begin{equation}\label{sup:exponent}
+  \Pr_{\mathcal I}(E_c)\le 2^{1-15K/16}\le 1/2 .
+\end{equation}
+
+\paragraph{The specified constants.}
+Proposition~\ref{sup:orders} permits $A=28$. For $c=c_3=2^{-52}$,
+$n\ge 2^{64}$ and the full stated range of $K$,
+\[
+  K\le (2^{49}n)^{1/(1+\delta)}\le 2^{49}n,\qquad
+  n\ge 160^2\cdot 2^{49}.
+\]
+Together these give $n\ge160\sqrt K$. Substituting directly into
+\eqref{sup:estimate} yields
+\[
+  2^{A+7}(K^{-1}+800c_3)
+    \le 2^{35-52}(2^{-4}+800)<2^{-7}.
+\]
+This proves \eqref{sup:goal} throughout the range, including the larger
+upper limits on $K$ when $\delta<1/2$. Since
+$E_{c_3}^{\mathrm c}=\{\sigma<K\}\cup\{\tau_\sigma\ge L\}$,
+the larger of the two conditional probabilities is at least $1/4$
+almost surely. Averaging the union bound also gives the unconditional
+dichotomy of Corollary~\ref{cor:M}.
+
+\subsection{What an unspecified linear term gives}\label{sup:gordon}
+
+Gordon \cite[Lemma~8, p.~11]{Gordon12} states a bound of
+$m\lg(1+\beta/m)+O(m)$ bits for a planar graph with a fixed vertex
+mapping to points in convex position and a drawing with $\beta$ bends.
+The decoder knows the mapping. The proof of Theorem~9 there charges
+separately for specifying a mapping. A related statement for
+maximum degree two at arbitrary fixed positions appears in
+\cite[Lemma~4, p.~7]{Gordon14}. Our explicit count above uses
+neither encoding result.
+
+Suppose we use the 2012 statement for paths, with the decoder recovering
+the labeled edge set. There are fewer than $2^{\ell+1}$ binary strings
+of length at most $\ell=m\lg(1+b_*/m)+a m$. Thus a common decoder and
+$a\ge 0$ give \eqref{sup:generic} with $A=a+1$. Even if the exact bend count must
+be supplied, for $b_*<m^2$ there are at most $m^2\le 2^{2m}$ possible
+integers to specify, so $A=a+3$ suffices. For $b_*\ge m^2$ the bound $m!\le m^m$
+suffices. Increasing $A$ also covers finitely many small $m$.
+
+For a general constant $A$ in \eqref{sup:generic}, set
+\[
+  c=2^{-A-25},\qquad K_0=\lceil 2^{A+15}\rceil,\qquad
+  N_0=\left\lceil\left(\frac{160^2}{8c}\right)^2\right\rceil .
+\]
+For $N\ge N_0$ and $K_0\le K\le(n/(8c))^{1/(1+\delta)}$,
+we have $K\le n/(8c)$ and $n\ge 160^2/(8c)$, whence
+$n\ge160\sqrt K$. Both $K^{-1}$ and $800c$ are at most $2^{-A-15}$.
+Thus \eqref{sup:estimate} again gives \eqref{sup:exponent}, and hence
+the dichotomy at threshold $cnK^{1+\delta}$. This implication requires
+the placement and sequential probability arguments in addition to the
+encoding bound. An unspecified $O(m)$ leaves open whether the original
+numerical constants suffice by that route.

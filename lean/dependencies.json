@@ -1,0 +1,89 @@
+{
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "210c23cb416718be9baa7a653284c30291953d5a68ad62a3090998b95b439d42",
+  "mathlib_manifest_sha256": "fcb3a74a4f0e68eec917e592843986fa7a0140798ea7638f12ea9a424a8b5cdc",
+  "packages": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "license": "Apache-2.0",
+      "license_sha256": "e03ba41d7fab20700769fe4118bab50d800cb74f990353a05d2f5fff1c228363",
+      "config": "lakefile.lean",
+      "config_sha256": "c16870b060c603bca51c4a50253b7255cc1d55f4e81b3af6454968aacd2d5cb2"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "license": "Apache-2.0",
+      "license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "config": "lakefile.toml",
+      "config_sha256": "85c33758dd29fa99019da4e1a8ec715ec1c7990a2fb78ea9fbca17860416ee34"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "license": "Apache-2.0",
+      "license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "config": "lakefile.toml",
+      "config_sha256": "63288e427e133525dbebac3efe152b43068c0230646794b2ca9d94c1b4d582cf"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "license": "Apache-2.0",
+      "license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "config": "lakefile.toml",
+      "config_sha256": "b100e4c944f5bd39f3267bfe1ee88ad179abeb2215688f633953c2f22be3bdc5"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "license": "Apache-2.0",
+      "license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "config": "lakefile.lean",
+      "config_sha256": "208d7b47235d607011b378370648b4444b5ff9fcc9452be022028bb9ea9d93d2"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "license": "Apache-2.0",
+      "license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "config": "lakefile.toml",
+      "config_sha256": "e774a9fad4560494bbb740fe91dd9950e923199e621f6d3e6a0524e710385919"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "license": "Apache-2.0",
+      "license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "config": "lakefile.toml",
+      "config_sha256": "2876172ef2890390b2cb1d1a587c11b697bbdf23a3436ca47479256998ecca5a"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "license": "Apache-2.0",
+      "license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "config": "lakefile.toml",
+      "config_sha256": "57aef8d54820bffda8a8907ed3d05a6747554bb822015c61db57f943352146b5"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "revision": "50810f72af7618bee62fe9800dc26e806c188703",
+      "license": "MIT",
+      "license_sha256": "48b9d91732f2ff7e5e74150d9d3a6454ff8cec17ca8be0eb28b745f9ee4f3ffe",
+      "config": "lakefile.toml",
+      "config_sha256": "73da3f992cad49c6d97e62e94851c11bcb14a926bbbe68d473cb1bc63def1918"
+    }
+  ],
+  "local_changes_by_this_project": []
+}

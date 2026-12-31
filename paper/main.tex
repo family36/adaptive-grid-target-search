@@ -1,0 +1,149 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[textwidth=6.4in,top=.94in,bottom=1in,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{teal}{HTML}{00665F}
+\usepackage[colorlinks,allcolors=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Short completions in adaptive target search on a grid},
+  pdfauthor={Keita Yamamoto},
+  pdfsubject={Probability and planar graphs. Preprint v1.0.0 (not peer reviewed).}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink}Short completions in adaptive\\[2pt]
+    target search on a grid\par}
+  \medskip
+  {\large Keita Yamamoto\par}
+  \smallskip
+  {\small\sffamily\color{teal}Preprint v1.0.0\enspace
+   \textperiodcentered\enspace Not peer reviewed\par}
+\end{center}
+\begin{abstract}
+A simple path on an $n\times n$ grid must reach one target before
+drawing the next. Each draw is uniform, given the past, on an adaptive
+set of at least $n^2/4$ unused vertices. The search may stop even
+after seeing a draw. For even $n\ge 2^{64}$, $0<\delta\le 1/2$ and
+$2^{56}\le K\le(2^{49}n)^{1/(1+\delta)}$, we prove that, given the
+initial information, the probability of reaching all $K$ targets in
+fewer than $2^{-52}nK^{1+\delta}$ steps is at most $2^{1-15K/16}$
+almost surely. The bound allows up to $n^2/8$ fixed obstacles.
+Conditioning instead on completion can make the probability of a short
+route equal to one. We cover short paths by pairs of color sequences
+obtained from planar separators weighted by area. When only a blocked
+draw can stop the search early, the bound gives Leonard's geometric
+dichotomy. Allowing a cutoff also yields a lower bound of
+order $N^{5/3}$ on the expected number of moves in online Snake on $N=n^2$ vertices.
+\end{abstract}
+
+\section{Introduction}
+
+A traveler who knows the next destination can choose a route to it.
+But every vertex used on the way is lost to all later routes.
+How often can the traveler keep finding short routes if the set of
+possible destinations is allowed to change after each arrival?
+A further freedom complicates the question. The traveler may discard
+the entire attempt on seeing an inconvenient destination. The trials
+that finish can then be highly atypical.
+
+We bound the probability that a trial both finishes and is short.
+We overlay the board with a randomly shifted grid. For each short
+successful path, at least half the shifts allow us to describe where
+its targets lie using one of at most $2^{K/16}$ pairs of words for
+that shift. One word assigns colors to rectangular cells of the grid.
+The other gives the colors in order of arrival.
+The separator construction controls the area available to each color
+and the number of changes in both words. A few exceptional cells
+belong to every color. This lets us describe all arrivals, including
+many in one cell, without recording when the exceptional cells were
+visited. For each fixed description, at most half of the next draw's
+probability can be spent on a compatible arrival.
+
+\paragraph{The stopping rule.}
+Leonard~\cite[Conjecture~5.6]{Leonard} asks for a positive probability
+of a blocked draw or of a long path, with the precise alternatives
+given in Section~\ref{sec:dichotomy}. Stopping voluntarily before the
+time threshold can leave both alternatives unmet. Theorem~\ref{thm:cutoff} controls short completion
+even with such stops. Section~\ref{sec:game} uses this freedom to end
+an observation of online Snake while an apple is still outstanding.
+
+\paragraph{Related work.}
+Counting sets with few changes in two orders also appears in the
+study of unions of paths. Enright, Meeks, Pettersson and Sylvester
+\cite[Lemma~12 and (19) in the proof of Lemma~13]{Enright} count
+subsets by their edge boundaries on a path. Daly and Taha
+\cite[Lemma~15]{Daly} bound the probability that there exists a set
+of prescribed size forming few intervals in both a fixed and a uniformly
+random order. Their Lemma~11 relates bisection width to crossings,
+and Theorem~18 gives an exponential bound for a small balanced cut in a
+random pair of paths. Here the arrival order depends on the search,
+and the two words can have different lengths.
+
+For online Snake, Leonard~\cite[Theorem~5.4]{Leonard} already states a
+lower bound of order $N^{5/3}$ for a restricted class of strategies.
+Our argument builds on the use of entrances, planar separation and
+two orders in Yamamoto's earlier preprint~\cite[Sections~3--6]{Snake}.
+That work selects distinct boxes and bounds the time for a prescribed
+number of meals in a specific range of body lengths. Its Theorem~1
+gives a lower bound of $2^{-44}N^{5/3}$ expected moves for even $n\ge 2^{40}$, at
+each start, for deterministic strategies winning from every start
+against every legal placement sequence. Both rules there prohibit
+reversal at length two. Our application has the same exponent, with
+a smaller coefficient and a larger threshold. It allows randomization,
+almost sure victory and reversal into the departing tail at length two.
+We give the full argument here. We divide the board recursively by area and
+assign every target to a small region. This keeps the estimate useful
+even when the draw set occupies only a quarter of the board.
+
+The supplement gives a second proof for the blocked-draw rule.
+It converts selected arrivals to a drawing with fixed vertex locations.
+Gordon's encoding bounds~\cite{Gordon12,Gordon14} give context for
+this approach. We count paths on a fixed parabola directly to retain
+the numerical constants.
+
+\paragraph{Formal verification.}
+The accompanying Lean~4 proofs cover Theorem~\ref{thm:cutoff}
+(\texttt{Cutoff.cutoff}), Corollary~\ref{cor:M} (\texttt{Cutoff.corollaryM})
+and the supporting arguments in Sections~\ref{sec:model}--\ref{sec:dichotomy}.
+To apply them to a strategy, one must supply valid search records,
+specify the full information immediately before each draw and prove
+conditional uniformity given that information. The formalization excludes
+the alternating-row example in Section~\ref{sec:model}, the game application
+in Section~\ref{sec:game} and the second proof in Appendix~\ref{sec:supplement}.
+At the root of the distribution, \texttt{PROOF-MAP.md} matches the
+arguments to Lean declarations and \texttt{REPRODUCE.md} explains how
+to check the proofs.
+
+\input{body}
+\input{game}
+
+\section*{Use of AI}
+AI agents in OpenAI Codex helped develop the mathematical arguments,
+draft the text, prepare the figure, compare prior work and write the
+Lean proofs. AI agents also reviewed the arguments and ran checks.
+The author has not checked every proof step or calculation individually.
+This preprint has not undergone peer review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\clearpage
+\appendix
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\input{supplement}
+\end{document}

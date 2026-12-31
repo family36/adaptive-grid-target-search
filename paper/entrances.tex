@@ -1,0 +1,68 @@
+\begin{figure}[tbp]
+\centering
+\definecolor{entryTeal}{HTML}{00665F}
+\definecolor{entryRust}{HTML}{A3401E}
+\definecolor{entryInk}{HTML}{1E3041}
+\begin{tikzpicture}[
+  x=97pt,y=97pt,font=\small,text=entryInk,
+  boundary/.style={draw=entryInk!65,line width=.6pt},
+  route/.style={draw=entryInk,line width=1.45pt,line join=round},
+  target/.style={circle,fill=entryInk,draw=white,line width=.8pt,
+                 inner sep=0pt,minimum size=7pt},
+  entrance/.style={circle,fill=white,draw=entryInk,line width=1.5pt,
+                   inner sep=0pt,minimum size=8pt},
+  cut/.style={rectangle,rotate=45,fill=entryInk,draw=white,line width=.8pt,
+              inner sep=0pt,minimum size=8pt},
+  digit/.style={font=\normalsize\bfseries,inner sep=0pt},
+  key/.style={font=\footnotesize\sffamily,anchor=west,inner sep=0pt}
+]
+  % A left-to-right row of cells. The two middle cells share a cut.
+  \fill[entryTeal!10] (0,0) rectangle (1,1);
+  \fill[entryInk!4] (1,0) rectangle (3,1);
+  \fill[entryRust!10] (3,0) rectangle (4,1);
+  \draw[boundary] (0,0) rectangle (4,1);
+  \foreach \x in {1,2,3} \draw[boundary] (\x,0) -- (\x,1);
+  \node at (-.20,1.15) {\normalsize$w$};
+  \node[digit,entryTeal] at (.5,1.15) {1};
+  \foreach \x in {1.5,2.5} \node at (\x,1.15) {\large$\ast$};
+  \node[digit,entryRust] at (3.5,1.15) {2};
+
+  % Vertical guides pair targets with entries of the time word.
+  \foreach \x/\y in {.235/.345,.725/.675,1.525/.425,2.475/.425,3.565/.345}
+    \draw[entryInk!48,line width=.5pt,densely dotted] (\x,\y) -- (\x,-.085);
+  \node at (-.20,-.17) {\normalsize$t$};
+  \foreach \x in {.235,.725,1.525,2.475}
+    \node[digit,entryTeal] at (\x,-.17) {1};
+  \node[digit,entryRust] at (3.565,-.17) {2};
+  \draw[entryTeal,line width=1.3pt] (.06,-.28) -- (2.94,-.28);
+  \draw[entryRust,line width=1.3pt] (3.06,-.28) -- (3.94,-.28);
+
+  % The path meets the middle boundary at a separator vertex.
+  \draw[route,-{Stealth[length=6pt,width=6pt]}]
+    (-.235,.345) -- (.485,.345) -- (.485,.675)
+    -- (1.245,.675) -- (1.245,.425) -- (2.755,.425)
+    -- (2.755,.675) -- (3.245,.675) -- (3.245,.345) -- (4.235,.345);
+  \foreach \x/\y/\j in {.235/.345/j,.725/.675/{j+1},1.525/.425/{j+2},
+                        2.475/.425/{j+3},3.565/.345/{j+4}} {
+    \node[target] at (\x,\y) {};
+    \node[above=4pt] at (\x,\y) {$a_{\j}$};
+  }
+  \node[entrance,draw=entryTeal] at (0,.345) {};
+  \node[entrance,draw=entryRust] at (3,.675) {};
+  \foreach \y in {0,.425,1} \node[cut] at (2,\y) {};
+
+  \node[entrance] at (.04,-.50) {};
+  \node[key] at (.14,-.50) {Ordinary entrance};
+  \node[target] at (1.24,-.50) {};
+  \node[key] at (1.34,-.50) {Target};
+  \node[cut] at (1.94,-.50) {};
+  \node[key] at (2.04,-.50) {Vertex in $Z$};
+  \node at (2.94,-.50) {\large$\ast$};
+  \node[key] at (3.04,-.50) {Exceptional cell};
+\end{tikzpicture}
+\caption{A local example. Targets $a_j$ and $a_{j+1}$ share an entrance.
+Both starred cells contribute their grid points to every $D_i(w)$,
+so $t$ keeps color~$1$ for $a_{j+2}$ and $a_{j+3}$ on opposite sides of
+a vertex of~$Z$. The switch to color~$2$ comes at $a_{j+4}$.}
+\label{fig:entrances}
+\end{figure}

@@ -1,0 +1,51 @@
+Copyright (c) 2026 Keita Yamamoto
+
+The preprint, its LaTeX source and the documentation are licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+The original Lean proofs, Python code and build configuration are
+licensed under the MIT License below.
+
+The files in lean/R0067/ draw on the MIT-licensed Lean sources of
+An N^(5/3) lower bound for online Snake, v1.0.0, by Keita Yamamoto.
+The same work supplies verify.py and the basis of lean/fetch.py.
+See REPRODUCE.md for source attribution and changes.
+
+Third-party material retains its original terms. In particular, the
+files in lean/pool/src/ are unmodified excerpts of Lean Pool at
+51313807534a39e058e6267ea2468b0e1b226f95, distributed under the
+Apache License, Version 2.0. See lean/pool/src/LICENSE and
+lean/pool/src/NOTICE. The PlanarSeparator project is copyright
+(c) 2026 Robert D. Barish. Its headers record the modifications made
+by Lean Pool. No changes have been made here to those files.
+
+https://github.com/LeanPool/lean-pool/tree/51313807534a39e058e6267ea2468b0e1b226f95
+https://github.com/RBarish-UTokyo/PlanarSeparator-NestedDissection-WordRAM-Lean4
+
+The Lean distribution, Mathlib and its dependencies are obtained
+separately. See lean/dependencies.json for package revisions and licenses.
+
+MIT License
+
+Copyright (c) 2026 Keita Yamamoto
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

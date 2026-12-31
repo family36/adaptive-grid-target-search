@@ -1,0 +1,92 @@
+{
+  "base": "https://raw.githubusercontent.com/LeanPool/lean-pool/51313807534a39e058e6267ea2468b0e1b226f95/",
+  "entry": "LeanPool.PlanarSeparator.PlanarSeparator.Separator",
+  "imports": {
+    "LeanPool.PlanarSeparator.Kasteleyn.Plane.Cochain.Basic": [
+      "Mathlib.Algebra.Field.ZMod",
+      "Mathlib.LinearAlgebra.Dimension.Constructions",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+    ],
+    "LeanPool.PlanarSeparator.Kasteleyn.Plane.Map": [
+      "LeanPool.PlanarSeparator.Kasteleyn.Spec"
+    ],
+    "LeanPool.PlanarSeparator.Kasteleyn.Spec": [
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+      "Mathlib.GroupTheory.Perm.Cycle.Factors"
+    ],
+    "LeanPool.PlanarSeparator.NestedDissection.Spec": [
+      "LeanPool.PlanarSeparator.WordRAM.AlgebraicSpec",
+      "Mathlib.Combinatorics.SimpleGraph.Paths",
+      "Mathlib.Combinatorics.SimpleGraph.Maps",
+      "Mathlib.Data.Finset.Sort",
+      "Mathlib.Data.Matrix.Mul",
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt"
+    ],
+    "LeanPool.PlanarSeparator.PlanarSeparator.Cochain": [
+      "LeanPool.PlanarSeparator.PlanarSeparator.Map",
+      "LeanPool.PlanarSeparator.Kasteleyn.Plane.Cochain.Basic"
+    ],
+    "LeanPool.PlanarSeparator.PlanarSeparator.Fundamental": [
+      "LeanPool.PlanarSeparator.PlanarSeparator.Tree",
+      "Mathlib.Basic.Real.Basic"
+    ],
+    "LeanPool.PlanarSeparator.PlanarSeparator.Levels": [
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Fintype.Card"
+    ],
+    "LeanPool.PlanarSeparator.PlanarSeparator.Map": [
+      "LeanPool.PlanarSeparator.Kasteleyn.Plane.Map"
+    ],
+    "LeanPool.PlanarSeparator.PlanarSeparator.Separator": [
+      "LeanPool.PlanarSeparator.PlanarSeparator.Spec",
+      "LeanPool.PlanarSeparator.PlanarSeparator.Fundamental",
+      "LeanPool.PlanarSeparator.PlanarSeparator.Stellar",
+      "LeanPool.PlanarSeparator.PlanarSeparator.Levels",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt"
+    ],
+    "LeanPool.PlanarSeparator.PlanarSeparator.Spec": [
+      "LeanPool.PlanarSeparator.NestedDissection.Spec",
+      "LeanPool.PlanarSeparator.Kasteleyn.Spec",
+      "LeanPool.PlanarSeparator.WordRAM.Spec",
+      "Mathlib.Analysis.SpecialFunctions.Log.Base"
+    ],
+    "LeanPool.PlanarSeparator.PlanarSeparator.Stellar": [
+      "LeanPool.PlanarSeparator.PlanarSeparator.Map"
+    ],
+    "LeanPool.PlanarSeparator.PlanarSeparator.Tree": [
+      "LeanPool.PlanarSeparator.PlanarSeparator.Cochain"
+    ],
+    "LeanPool.PlanarSeparator.WordRAM.AlgebraicSpec": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Data.Matrix.Basic"
+    ],
+    "LeanPool.PlanarSeparator.WordRAM.Spec": [
+      "Mathlib.Basic.Real.Basic"
+    ]
+  },
+  "sha256": {
+    "LICENSE": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+    "LeanPool/PlanarSeparator/Kasteleyn/Plane/Cochain/Basic.lean": "6b60c604074f08cccf831727a6a019eef7cee8f703c7d20b8a4f404c0549d465",
+    "LeanPool/PlanarSeparator/Kasteleyn/Plane/Map.lean": "a490c3a81f9ae1ef38c4a8e956f967801293c76eddc462c0661be1425a13b696",
+    "LeanPool/PlanarSeparator/Kasteleyn/Spec.lean": "a0e187dd5266b87eee6ae4768d39b2987402ebe4dd5a2fe0ad812928554603fa",
+    "LeanPool/PlanarSeparator/NestedDissection/Spec.lean": "d534e930694e4377847f06c748beaa5a65a6484cb117d98047fb943d4ffca716",
+    "LeanPool/PlanarSeparator/PlanarSeparator/Cochain.lean": "2429800d65b80f615917055dd6ec9805700b188b8728cbbce9eb74b8959783cf",
+    "LeanPool/PlanarSeparator/PlanarSeparator/Fundamental.lean": "5cf265450df030e8239fb4754a801b67803007fc1373107778bf42f270ced25a",
+    "LeanPool/PlanarSeparator/PlanarSeparator/Levels.lean": "da6a673bc54b15fab897bf4c606af5b54667bfdca8abea0fd177b7ac0510b39f",
+    "LeanPool/PlanarSeparator/PlanarSeparator/Map.lean": "4166321a5a6d454d4d3461958e3d615823bf6fb8bf8d1635c0a66521cfd965e6",
+    "LeanPool/PlanarSeparator/PlanarSeparator/Separator.lean": "56bdb069a79530b065fd1fb1afe107412857e250b61f9e787cbd79f8f08d1f45",
+    "LeanPool/PlanarSeparator/PlanarSeparator/Spec.lean": "cdc80e7ae32357161ef2e0cec347254b19ecbf501167fb9733abb937a1ca08ec",
+    "LeanPool/PlanarSeparator/PlanarSeparator/Stellar.lean": "713f889a217163293a8b1c07a07512679f0ba823d8477e40b6951bb53867ee97",
+    "LeanPool/PlanarSeparator/PlanarSeparator/Tree.lean": "091d902dd50d7fc7136da487694f85a2f677e5d6c735162a46697738071c2137",
+    "LeanPool/PlanarSeparator/WordRAM/AlgebraicSpec.lean": "cb6961ee3103d255c20955648d2a627b6a32fd793d072c4f62ddeb6aa73596bb",
+    "LeanPool/PlanarSeparator/WordRAM/Spec.lean": "0157751bbfeea216d375b929d6f1a3ce5d058941f0a60ea12cf022d558238558",
+    "NOTICE": "a2c6ab35f6be1b3bbe8060355877c541ed5fb43b0b43c565db022c78a3a32fd1",
+    "lake-manifest.json": "2ad84197d15a05e61c7db2fae71f1d423c15aab1712b500e97fc7a459f6f208b",
+    "lakefile.toml": "6c994a747d4063fb68320c50eb5555e08119177fa0a2d55d39568383f941dbb1",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  }
+}

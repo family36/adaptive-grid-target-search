@@ -1,0 +1,177 @@
+\section{The expected time to fill the board in online Snake}\label{sec:game}
+
+We use the game rules of Leonard~\cite[lines 95--107]{Leonard} and make
+the information available at each draw explicit. The board has no
+obstacles. The snake starts at length one at a vertex drawn from any
+distribution on $V$. Its body is an ordered list of distinct vertices
+from head to tail.  Each move adds a new head one
+grid edge from the old head.  If the new head eats an apple, the tail
+stays in place.  Otherwise the tail vacates its vertex first, so the
+head may enter that vertex.  This allows a reversal at length two.
+The head may never enter a vertex that remains occupied.
+
+One apple is drawn initially and immediately after each meal unless the
+board is full.  It stays in place until eaten.  Conditional on the entire
+history just before each draw, including the starting vertex and all
+private randomness revealed so far, the apple is uniform on the vacant
+vertices.  A strategy $\pi$ may randomize and use the current apple's
+location, but cannot anticipate future draws.  Write $M_\pi(N)$ for the
+number of moves until the snake fills the board.
+
+\begin{theorem}\label{thm:game}
+Let $n$ be positive and even, $N=n^2\ge 2^{128}$, and
+$0<\delta\le 1/2$.  Every online strategy that plays legally and fills
+the board almost surely satisfies
+\[
+  \E[M_\pi(N)]\ge 2^{-60}N^{3/2+\delta/(2(1+\delta))}.
+\]
+In particular, taking $\delta=1/2$ gives $\E[M_\pi(N)]\ge 2^{-60}N^{5/3}$.
+\end{theorem}
+
+Under these rules we obtain the exponent in Leonard's conditional
+reduction~\cite[Theorem~5.7]{Leonard}. This includes strategies that win
+on every placement sequence. The bound also holds if reversals at length
+two are forbidden, and for each fixed start satisfying the hypotheses.
+
+\begin{proof}
+\emph{Windows and groups of meals.}
+Consider the moves just after the snake first reaches length $a=N/2$
+through the move on which it reaches $b=\lfloor 5N/8\rfloor$.
+This part of the game contains $m=b-a=\lfloor N/8\rfloor$ meals.
+Divide it into consecutive windows of $T=\lfloor N/16\rfloor$ moves,
+ending the last window at length $b$ even if it is shorter.  Set
+\[
+  \alpha=\frac{1}{1+\delta},\qquad x=\left(\frac{T}{c_3 n}\right)^\alpha,
+  \qquad K_*=\lceil x\rceil,\qquad \Lambda=c_3 n K_*^{1+\delta}.
+\]
+Since $N/32\le T\le N/16$, $c_3=2^{-52}$, $n\ge 2^{64}$ and
+$2/3\le\alpha<1$, we have
+\[
+  \begin{aligned}
+    2^{74}\le (2^{47}n)^\alpha &\le x\le (2^{48}n)^\alpha,\\
+    T &\le\Lambda\le T(1+1/x)^{1+\delta}\le 2T\le N/8.
+  \end{aligned}
+\]
+Thus $2^{56}\le K_*\le(2^{49}n)^\alpha$, as required in
+Theorem~\ref{thm:cutoff}.  We will also use $K_*\le 2x\le 2^{49}n^\alpha$.
+
+Let $\mathcal H$ be the history at the start of a window, including
+any draw triggered by the preceding move.  The current apple is
+already known, whether freshly drawn or carried over.  Count the first
+meal in the window separately.  After it, group the remaining meals
+into successive groups of $K_*$, allowing an incomplete last group.
+Each group starts just after the preceding meal updates the body and
+just before the next draw, provided the window is still open.
+
+This timing also gives the strict inequality needed for the cutoff.
+Even a group completed on move $T$ of the window takes at most
+$T-1<\Lambda$ moves.  Equality $\Lambda=T$ is possible, for instance
+when $n=2^{66}$ and $\delta=1/2$, for which $x=K_*=2^{76}$.
+
+\emph{The path during one group.}
+Number the body vertices from zero at the head.  At the start of a group,
+take the current head as the starting vertex and fix $B_0$ to consist of
+the vertices at indices $1,\ldots,h-1$, where $h=\lfloor N/8\rfloor$.
+Both the head and $B_0$ are known in the information $\mathcal I$
+just before the draw, and $|B_0|=h-1\le N/8$.
+
+Put $L_b=\lfloor N/4\rfloor$.  After $d\le T$ moves within the window,
+counted from the start of the group, each original vertex of index
+$i<h$ still has index $i+d$.  Indeed, inserting a head increases its
+index by one, and the bound
+\[
+  i+d\le h-1+T<L_b<a-1
+\]
+keeps it away from the tail throughout, even on moves without a meal.
+Likewise the head added on move $r$, $1\le r\le d$, remains at index
+$d-r$.  Hence the head traces a simple path avoiding $B_0$.
+At the draw after $k$ meals in the group the actual vacant set satisfies
+\[
+  F_k\subseteq V\setminus\bigl(B_0\cup V(\Gamma_k)\bigr)=U_k,
+  \qquad |F_k|\ge 3N/8\ge N/4.
+\]
+In fact $B_0\cup V(\Gamma_k)$ lies among the first $L_b$ body vertices,
+so releasing vertices at the tail preserves the inclusion.
+
+If the draw is blocked, stop observing this group immediately.
+The apple cannot be reached within the window, since the subsequent
+head path there must stay in the graph induced by the current head
+and $U_k$.  This is the persistence argument of
+Leonard~\cite[Lemma 5.5]{Leonard}.  Indeed, even over the next
+$L_b-2$ moves the first $L_b$ vertices at the draw have indices at
+most $2L_b-3<a-1$, so a blocked apple takes at least $L_b-1>T$ moves.
+
+In the absence of a blocked draw, observe until the group is complete
+or the window ends.
+Count a meal on the last move before testing for completion.  In
+particular the meal that brings the length to $b$ completes the group
+if it brings the group total to $K_*$, and leaves it incomplete
+otherwise.  Stopping the observation places no restriction on later
+play.  Thus a group completed in the window gives a completion in the
+cutoff process in fewer than $\Lambda$ moves.  By
+Theorem~\ref{thm:cutoff}, on each group start,
+\[
+  \Pr(\text{group completed in the window}\mid\mathcal I)
+  \le 2^{1-15K_*/16}\le q,\qquad q=\tfrac12 .
+\]
+
+\emph{Meals per window.}
+Let $A$ count all meals in the window, possibly zero.  For $j\ge0$
+let $E_j=\{A\ge 1+jK_*\}$ and let $S_j$ be the event that the group
+following meal $1+jK_*$ starts.  We have $S_j\subseteq E_j$, and
+$E_{j+1}$ requires that group to start and finish.  At each possible
+start time the decision to start is known before the draw.  Applying
+the group bound there and summing over these times gives
+\[
+  \Pr(E_{j+1}\mid\mathcal H)
+  \le q\Pr(S_j\mid\mathcal H)
+  \le q\Pr(E_j\mid\mathcal H).
+\]
+Hence $\Pr(E_j\mid\mathcal H)\le q^j$.  For
+$1+jK_*\le r\le (j+1)K_*$ the event $\{A\ge r\}$ implies $E_j$, so
+\[
+  \E[A\mid\mathcal H]
+  =\sum_{r\ge1}\Pr(A\ge r\mid\mathcal H)
+  \le K_*\sum_{j\ge0}q^j=\frac{K_*}{1-q}.
+\]
+This includes both the first meal and any incomplete group.
+
+\emph{Summing over the windows.}
+Let $D$ be the number of moves from length $a$ to length $b$ and
+$J=\lceil D/T\rceil$ the number of windows.  Both are finite almost
+surely.  Window $i$ starts on $W_i=\{D>(i-1)T\}$, an event known at
+that boundary by checking whether length $b$ has been reached.  Set
+its meal count $A_i$ to zero if it never starts.  Integrating the
+window bound on $W_i$ and using monotone convergence gives
+\[
+  m=\sum_{i\ge1}\E[A_i]
+  \le \frac{K_*}{1-q}\sum_{i\ge1}\Pr(W_i)
+  =2K_*\,\E[J].
+\]
+We may assume $\E[M_\pi(N)]<\infty$, since otherwise the result is
+immediate.  Using $J\le D/T+1$ to allow for the last partial window,
+we obtain
+\[
+  \E[M_\pi(N)]\ge \E[D]
+  \ge T\left(\frac{m}{2K_*}-1\right)
+  \ge \frac{Tm}{4K_*}
+  \ge 2^{-60}N^{2-\alpha/2}.
+\]
+Indeed, $m\ge N/16$ and $K_*\le 2^{49}n^\alpha\le 2^{49}n$ give
+$m/(2K_*)\ge n/2^{54}\ge 2^{10}$.  The last bound uses $T\ge N/32$
+and $n^\alpha=N^{\alpha/2}$.  Finally,
+$2-\alpha/2=3/2+\delta/(2(1+\delta))$.
+\end{proof}
+
+\begin{remark}
+Leonard's appendix~\cite[lines 504--506]{Leonard} uses windows and
+meal counts at multiples $jK_*$.  The shift to $1+jK_*$ above lets
+each group begin with a fresh draw and handles the strict time bound
+even when $\Lambda=T$.  A further issue arises if the window ends
+while an unblocked apple is still outstanding.  Applying
+Corollary~\ref{cor:M} directly would require an admissible continuation
+on such histories.  Eventual victory alone imposes neither continued
+simplicity of the head path nor the required size of future draw sets.
+Theorem~\ref{thm:cutoff} permits observation to end there.  Any uniform
+group bound $q<1$ would suffice for the exponent in the game.
+\end{remark}

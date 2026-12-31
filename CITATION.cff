@@ -1,0 +1,22 @@
+cff-version: "1.2.0"
+message: "Please cite this preprint and specify the version used to check the proofs."
+title: "Short completions in adaptive target search on a grid"
+authors:
+  - family-names: Yamamoto
+    given-names: Keita
+version: "1.0.0"
+license: [CC-BY-4.0, MIT, Apache-2.0]
+keywords:
+  - adaptive search
+  - self-avoiding paths
+  - planar separators
+  - online Snake
+  - Lean
+abstract: >-
+  A simple path on a square grid receives successive targets drawn
+  uniformly from large adaptive sets of unused vertices. Even if the
+  search may stop after seeing a draw, the conditional probability of
+  completing a short route falls exponentially in the number of targets.
+  We deduce a stopped geometric dichotomy and a lower bound on expected
+  playing time in online Snake. The accompanying Lean development proves
+  the short-completion bound and the stopped dichotomy.

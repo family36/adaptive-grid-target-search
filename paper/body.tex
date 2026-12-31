@@ -1,0 +1,392 @@
+\section{Sequential targets and the probability of a short completion}
+\label{sec:model}
+
+Let $V=\{1,\ldots,n\}^2$ with horizontal and vertical unit edges, where
+$n$ is a positive even integer, and let $N=n^2$. The initial information
+$\mathcal I$ specifies a fixed obstacle set $B_0\subset V$ of size at most
+$N/8$ and a starting vertex $p_0\in V\setminus B_0$. Both may have been
+chosen at random. Time counts edges traversed since the start. Throughout
+the search the path avoids $B_0$ and visits each vertex at most once.
+
+Start with $\tau_0=0$. Upon reaching $k$ targets, for $0\le k<K$, write
+\begin{equation}\label{eq:unused}
+  \Gamma_k=(p_0,\ldots,p_{\tau_k}),\qquad
+  U_k=V\setminus\bigl(B_0\cup V(\Gamma_k)\bigr).
+\end{equation}
+Here $V(\Gamma_k)$ is the set of vertices of the path so far.
+The \emph{blocked} set $\mathcal P_k$ consists of those vertices in $U_k$
+that cannot be reached from $p_{\tau_k}$ in the graph induced by
+$U_k\cup\{p_{\tau_k}\}$. In particular the current vertex is available
+as the first vertex of a continuation.
+
+On branches that make the next draw, choose $F_k\subseteq U_k$ with
+$|F_k|\ge N/4$. Given the full information immediately before the draw,
+the target $a_{k+1}$ is uniform on $F_k$. This information includes
+$\mathcal I$, past targets and moves, all randomness revealed so far,
+the decision to draw and the choice of $F_k$. The search may exclude
+blocked points when choosing $F_k$. There are no redraws. Choices of
+sets, moves and stopping decisions may be randomized and adaptive,
+without access to future draws.
+
+There is at most one outstanding target. A draw in $\mathcal P_k$
+ends the search immediately. The search may also abandon the attempt
+before a draw, on seeing its outcome or during the subsequent walk.
+Voluntary abandonment does not count as a blocked draw. A step onto
+$a_{k+1}$ records an arrival at time $\tau_{k+1}$, even if a deadline
+expires at the end of that step. An unreached target has no arrival
+time, and a stopped branch needs no continuation or further draws.
+The search completes on reaching its $K$th target.
+
+\begin{theorem}[Short completion with arbitrary cutoff]\label{thm:cutoff}
+Suppose $N\ge 2^{128}$ and $0<\delta\le 1/2$. Take an integer $K$
+and a time threshold $L$ satisfying
+\begin{equation}\label{eq:parameters}
+  2^{56}\le K\le (2^{49}n)^{1/(1+\delta)},
+  \qquad c_3=2^{-52},\qquad L=c_3 n K^{1+\delta}.
+\end{equation}
+For every search as above, the event
+$E=\{\text{the search completes and }\tau_K<L\}$ satisfies
+\begin{equation}\label{eq:cutoff}
+  \Pr(E\mid\mathcal I)\le 2^{1-15K/16}\le \tfrac12
+  \qquad\text{almost surely}.
+\end{equation}
+\end{theorem}
+
+The bound concerns the joint event of completion and short duration.
+To see why this matters, take $B_0=\varnothing$ and fix a path that
+visits the rows in order, alternating direction from row to row.
+Start at its first vertex and use $F_k=U_k$. Continue by one step
+exactly when the draw gives the next vertex on the path. Abandon the
+search on every other outcome. The unused suffix makes every draw
+reachable, and $|F_k|=N-1-k\ge N-K\ge N/4$ by the bounds below.
+Completion has positive probability $\prod_{k=0}^{K-1}(N-1-k)^{-1}$.
+Given completion, every draw was the desired vertex and
+$\tau_K=K<L$ with probability one, since $c_3n\ge 2^{12}$.
+Section~\ref{sec:dichotomy} derives a dichotomy for searches that may
+stop early only on a blocked draw.
+
+\section{Covering short paths by pairs of words}\label{sec:geometry}
+
+We use two orders on a partition of the board. The first visits the
+cells row by row. The second follows the targets along the path.
+A planar separator will bound how often colors change in each order.
+The colors specify small regions in which the successive draws must
+lie. We count all possible pairs of words before estimating the
+probability for any one pair.
+
+\subsection{Averaging over shifts}\label{subsec:shift}
+
+Since $n\ge 2^{64}$ and $0<\delta\le 1/2$, we have
+\begin{equation}\label{eq:scales}
+  K\le 2^{49}n\le 2^{-15}N,\qquad
+  L\le N/8,\qquad L\le c_3 n K^{3/2}.
+\end{equation}
+The middle bound uses $K^{1+\delta}\le 2^{49}n$ directly. In particular
+we keep the full range of $K$ in~\eqref{eq:parameters} for $\delta<1/2$.
+Set $b=\lfloor n/\sqrt K\rfloor$. Since $n/\sqrt K\ge 2$,
+\[
+  n/(2\sqrt K)\le b\le n/\sqrt K.
+\]
+Take a shift $s=(u,v)$ with independent uniform coordinates in
+$\{0,\ldots,b-1\}$, independent of the entire search. For the geometry
+translate both board coordinates to $\{0,\ldots,n-1\}$. Within the frame
+$[-1/2,n-1/2]^2$ cut along the interior lines
+\[
+  x=u+jb-1/2,\qquad y=v+jb-1/2,\qquad j\in\mathbb Z .
+\]
+Each resulting interval contains between one and $b$ integer coordinates.
+Only the two end intervals on either axis can be shorter than $b$.
+Write $m_x,m_y$ for the numbers of intervals and $R=m_xm_y$ for the
+number of rectangular cells. Then
+\begin{equation}\label{eq:cells}
+  m_x,m_y\le n/b+2\le 2\sqrt K+2,\qquad
+  R\le (m_x+1)(m_y+1)\le 9K,
+\end{equation}
+where $\sqrt K\ge 3$. Every vertex is interior to a unique cell,
+including in a strip of width one or at a corner of the board.
+We measure area by the number of board vertices, including obstacles
+and visited vertices. Each cell has area at most $b^2\le N/K$, and
+their areas sum to $N$.
+
+For a fixed realization in $E$, draw $P=\Gamma_K$ as a polygonal arc
+and let $B_s$ count its intersections with the interior cuts. Each
+horizontal edge meets a cut for exactly one residue $u$, and each
+vertical edge for exactly one residue $v$. The intersections are
+distinct because $P$ uses each edge at most once. Averaging only
+over shifts gives
+\begin{equation}\label{eq:crossings}
+  \E_s B_s=\tau_K/b\le 2c_3K^2 .
+\end{equation}
+Let $G_s$ be the event that $E$ occurs and $B_s\le 4c_3 K^2$,
+taken to be false outside $E$. At least half of the shifts work
+for each realization in $E$ by~\eqref{eq:crossings}. Thus
+\begin{equation}\label{eq:shift}
+  \mathbf 1_E\le 2\E_s\mathbf 1_{G_s},\qquad
+  \Pr(E\mid\mathcal I)\le 2\E_s\Pr(G_s\mid\mathcal I).
+\end{equation}
+For each term on the right, $s$ is fixed and the search has its
+original law.
+
+\subsection{Compressing the path and separating area}\label{subsec:separator}
+
+Fix $s$ and a realization in $G_s$. Form a plane graph from the cell
+boundaries, including the frame, and the arc $P$. Keep as vertices
+all cell corners, all crossings of $P$ with the cuts and the two
+endpoints of $P$. Leave other bends of $P$ in the interiors of the
+arcs representing edges. Indeed, grid edges intersect only at common
+endpoints, so vertex simplicity makes $P$ a simple arc. Each crossing
+is at a grid edge midpoint, away from cell corners and the endpoints
+of $P$. The arc never meets the frame. If there are parallel edges,
+retain one per pair of adjacent vertices. Consecutive retained vertices
+along any original boundary or path arc remain adjacent. With no
+crossings the path simply gives a separate edge inside a cell.
+
+Writing $h$ for the number of graph vertices, we obtain
+\begin{equation}\label{eq:compressed}
+  h\le (m_x+1)(m_y+1)+B_s+2
+    \le 16K+4c_3 K^2\le 5\cdot 2^{-52}K^2,
+\end{equation}
+using $K\ge 2^{56}$. Place the area of each cell divided by $N$ on
+its lower left corner. These corners are distinct. Give all other
+vertices zero weight, so the total weight is one.
+
+The weighted planar separator theorem of Lipton and Tarjan
+\cite[Theorem~4, p.~182]{LT} applies to a planar graph on $v$ vertices
+with nonnegative vertex weights of sum at most one. It partitions the
+vertices into two sides with no edge between them and a separator of
+size at most $2\sqrt{2v}$. Each side has weight at most $2/3$.
+We use the weaker size bound $6\sqrt v$ at every application.
+
+Start with all vertices at depth zero. Split a set only when its
+original weight exceeds $1/16$. Its induced subgraph is planar, and
+dividing the weights by their positive sum on the set makes the
+theorem applicable with sum one. Remove the separator and take the
+two sides as children. Each child has at most $2/3$ of the parent's
+original weight. Since $(2/3)^7=128/2187<1/16$, the construction
+stops by depth seven. It uses at most $2^7-1=127$ separators and has
+at most $128$ leaves. Let $Z$ be the union of the separators. By
+\eqref{eq:compressed},
+\begin{equation}\label{eq:separator}
+  z=|Z|\le 127\cdot 6\sqrt h
+  \le 127\cdot 6\sqrt 5\,2^{-26}K<2^{-15}K,
+\end{equation}
+since $127\cdot 6\sqrt5<2048$.
+Assign distinct colors from $\{1,\ldots,128\}$ to the leaves.
+Two vertices in different leaves first separated at a split whose
+two sides had no edge between them. Thus every walk avoiding $Z$
+is monochromatic, whether or not the leaves themselves are connected.
+
+\subsection{Exceptional cells and entrances}\label{subsec:words}
+
+Declare the starting cell exceptional, together with all cells whose
+boundary contains a vertex of $Z$. A corner touches at most four
+cells, and a crossing touches two. Hence the number $e$ of exceptional
+cells satisfies
+\begin{equation}\label{eq:exceptions}
+  e\le 1+4z\le 2^{-12}K .
+\end{equation}
+The boundary of each remaining, \emph{ordinary}, cell is connected
+and avoids $Z$. Give the cell the common color of its boundary
+vertices. In each color the ordinary cells have total area at most
+$N/16$, since their lower left corners lie in a single leaf of weight
+at most $1/16$.
+
+\paragraph{Spatial order.}
+List all cells from the bottom row up, starting left to right and
+alternating direction in successive rows. Write their colors in a
+word $w$ of length $R$, with $*$ at every exceptional cell.
+If two adjacent positions in $w$ are both ordinary, their cells
+share a side and their colors agree. Each change of symbol touches a star, and
+there are at most $2e$ changes. For each color $i$ let $D_i(w)$ be
+the board vertices in cells marked $i$ or $*$. Even a color unused
+by ordinary cells includes every exceptional cell. We have
+\begin{equation}\label{eq:regions}
+  |D_i(w)|\le N/16+eN/K\le N/16+2^{-12}N\le N/8 .
+\end{equation}
+
+\paragraph{Arrival order.}
+First consider only targets reached in ordinary cells. A stay in
+a cell is a maximal consecutive interval of the vertex sequence of
+$P$ inside that cell. Each stay in an ordinary cell has an entering
+step because the starting cell is exceptional. The crossing on that
+step is the \emph{entrance}. It lies outside $Z$ and has the cell's
+color. Figure~\ref{fig:entrances} illustrates the role of entrances.
+
+\input{entrances}
+
+Retain one entrance per stay in which at least one ordinary target
+is reached. Several arrivals during the same stay use the same
+entrance. Reentry into the same cell uses a different entrance,
+since the path cannot repeat an edge. The retained entrances occur
+along $P$ in arrival order. If consecutive retained entrances have
+different colors, the subarc of $P$ between them contains a vertex
+of $Z$ in its interior. Indeed, the compressed graph retains a walk
+along that subarc, and its endpoints lie outside $Z$. These open
+subarcs are disjoint by simplicity, so there are at most $z$ changes,
+even if intervening stays contain exceptional targets.
+
+Restore repeated arrivals in a stay with their common color. Give
+each exceptional arrival the most recent ordinary arrival's color,
+using the first ordinary color for the initial exceptional arrivals.
+If all arrivals are exceptional, use color one throughout. This also
+covers $B_s=0$, when the path stays in its starting cell. The resulting
+word $t$ of length $K$ has at most $z$ changes and satisfies
+\begin{equation}\label{eq:cover}
+  a_j\in D_{t_j}(w)\qquad (1\le j\le K).
+\end{equation}
+Including exceptional cells in every region saves us from having to
+specify the arrival times in those cells.
+
+\section{Counting the cover and bounding its probability}\label{sec:mass}
+
+\subsection{A list fixed before the search}\label{subsec:count}
+
+For each fixed $s$, the cells and their spatial order are known.
+List all pairs $(w,t)$ of lengths $R,K$ on the respective alphabets
+$\{1,\ldots,128,*\}$ and $\{1,\ldots,128\}$. Keep those for which
+both words have at most $d=K/1024$ changes between consecutive symbols
+and $|D_i(w)|\le N/8$ for every color $i$. This last test only uses
+the cell areas and the symbols in $w$. By~\eqref{eq:separator}
+and~\eqref{eq:exceptions}, both $z$ and $2e$ are at most $d$.
+Consequently each realization in $G_s$ satisfies~\eqref{eq:cover}
+for some listed pair. The list already accounts for the names of
+the colors and the locations of the exceptional cells. We do not
+need to encode the separator vertices or the tree of splits.
+
+For either length $\ell\le 16K$, choose the initial symbol, the
+positions of the $j$ changes, and one of at most $128$ new symbols
+per change. Set $x=2^{-20}$. Since $x^j\ge x^d$ for $j\le d$, the
+number of possibilities for one word is bounded by
+\begin{equation}\label{eq:wordcount}
+\begin{aligned}
+  129\sum_{j=0}^{\min(\ell-1,\lfloor d\rfloor)}
+       \binom{\ell-1}{j}128^j
+  &\le 2^8 x^{-d}(1+128x)^{16K}\\
+  &\le 2^{8+20K/1024}\exp(K/512)\\
+  &\le 2^{8+6K/256}\le 2^{K/32}.
+\end{aligned}
+\end{equation}
+Here $128x=2^{-13}$, $\exp(1)<4$, and $K\ge 1024$.
+There are thus at most $2^{K/16}$ pairs per shift.
+
+\subsection{The probability for a fixed pair}\label{subsec:draws}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}]
+Fix $s$ and one listed pair $(w,t)$. Let $C_j$ be the event that
+the search reaches its first $j$ targets and that
+$a_i\in D_{t_i}(w)$ for every $1\le i\le j$. Set $C_0$ equal to
+the entire sample space. We impose no time restriction in $C_j$.
+
+For $1\le j\le K$, let $R_j$ be the event that draw $j$ takes place.
+On $R_j$ let $\mathcal F_j^-$ denote the full information immediately
+before this draw. In particular $C_{j-1}$ is known there. For $C_j$
+to occur, the draw must land in its specified region, even though
+a hit may still be followed by abandonment. Thus on $R_j$,
+\begin{equation}\label{eq:draw}
+  \Pr(C_j\mid\mathcal F_j^-)
+  \le \mathbf 1_{C_{j-1}}\,
+       \frac{|F_{j-1}\cap D_{t_j}(w)|}{|F_{j-1}|}
+  \le \tfrac12\mathbf 1_{C_{j-1}} .
+\end{equation}
+The denominator counts the entire draw set, including outcomes that
+end the search. We used the bound $N/8$ on each region and the lower
+bound $N/4$ on the size of the draw set.
+
+Outside $R_j$ the event $C_j$ is false. For any $H\in\mathcal I$,
+integrating~\eqref{eq:draw} over $H\cap R_j$ therefore gives
+\begin{equation}\label{eq:iteration}
+  \Pr(H\cap C_j)
+  \le \tfrac12\Pr(H\cap R_j\cap C_{j-1})
+  \le \tfrac12\Pr(H\cap C_{j-1}).
+\end{equation}
+Equivalently, one can integrate separately at each possible time of
+the draw and sum. This uses only branches with an actual draw.
+Iteration through $a_K$ gives
+$\Pr(C_K\mid\mathcal I)\le 2^{-K}$ almost surely.
+
+For fixed $s$, the union of the events $C_K$ over the list covers
+$G_s$. We can now use the list size and then~\eqref{eq:shift} to get
+\begin{equation}\label{eq:union}
+\begin{aligned}
+  \Pr(G_s\mid\mathcal I)&\le 2^{K/16}2^{-K}=2^{-15K/16},\\
+  \Pr(E\mid\mathcal I)&\le 2\E_s\Pr(G_s\mid\mathcal I)
+        \le 2^{1-15K/16}\le \tfrac12 .
+\end{aligned}
+\end{equation}
+All lists and the set of shifts are finite, so the bounds hold
+simultaneously almost surely. At no draw have we conditioned on
+completion, a favorable shift or the pair obtained from the path.
+\end{proof}
+
+\section{The stopped geometric dichotomy}\label{sec:dichotomy}
+
+Leonard's Conjecture~5.6 \cite[lines 325--331]{Leonard}
+combines the arrival equations
+$a_k=p_{\tau_k}$ with a stopping index defined by the first blocked
+next draw. We spell out how the equations apply on a branch that
+stops. We take the sets $F_k$ to be adaptive, with uniformity
+conditional on the full history as in Section~\ref{sec:model}.
+The starting vertex can be any vertex outside $B_0$ chosen before
+the first draw. No distribution on starting vertices is needed.
+
+In the \emph{stopped formulation} $\mathrm M$, every stage reached
+with $k<K$ must admit the prescribed choice of $F_k$ and make the
+draw. If $a_{k+1}\in\mathcal P_k$, stop at once with $\sigma=k$.
+Otherwise the path must extend to $a_{k+1}$, recording
+$a_{k+1}=p_{\tau_{k+1}}$. The same rule then applies at the next
+stage if $k+1<K$. Thus the quantifier ranges over processes capable
+of the required continuations, with no voluntary abandonment. In
+terms of draws actually made,
+\begin{equation}\label{eq:sigma}
+  \sigma=\min\Bigl(K,\ \min\{0\le k<K:
+  \text{draw } k+1\text{ occurs and } a_{k+1}\in\mathcal P_k\}\Bigr),
+\end{equation}
+with empty minimum $+\infty$. A blocked first draw gives
+$\sigma=0$ and $\tau_\sigma=0$. The last possible draw is $a_K$,
+so a block there gives $\sigma=K-1$, and arrival there gives
+$\sigma=K$. In all cases $\tau_\sigma$ is the time of the last
+arrival or zero if none occurred. The arrival equations apply for
+$1\le j\le\sigma$ only. There is no time assigned to the blocked
+target.
+
+\begin{corollary}[Formulation $\mathrm M$]\label{cor:M}
+For each $0<\delta\le 1/2$ one may take the same constants
+\[
+  c_1=2^{56},\qquad c_2=\tfrac14,\qquad
+  c_3=2^{-52},\qquad N_0=2^{128}.
+\]
+For every positive even $n$ with $N=n^2\ge N_0$, every fixed
+$B_0\subset V$ with $|B_0|\le N/8$, every integer
+\begin{equation}\label{eq:Mrange}
+  c_1\le K\le \left(\frac{N}{8c_3\sqrt N}\right)^{1/(1+\delta)}
+\end{equation}
+and every process in $\mathrm M$, we have
+\begin{equation}\label{eq:dichotomy}
+  \Pr(\sigma<K)\ge c_2
+  \qquad\text{or}\qquad
+  \Pr(\tau_\sigma\ge c_3 K^{1+\delta}\sqrt N)\ge c_2 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $N/(8c_3\sqrt N)=2^{49}n$, the range is exactly
+\eqref{eq:parameters}. In $\mathrm M$,
+\[
+  E^{\mathrm c}=\{\sigma<K\}\cup\{\tau_\sigma\ge L\}.
+\]
+Equality at the threshold belongs to the long duration event.
+Averaging~\eqref{eq:cutoff} over the initial information gives the
+union probability at least $1/2$. Hence one of the two probabilities
+is at least $1/4$.
+\end{proof}
+
+An alternative reading, $\mathrm{All}$, imposes all $K$ arrival
+equations on every branch. A draw with positive probability of a
+blocked outcome is then inadmissible, since no legal continuation
+could realize the corresponding equation. Every process in
+$\mathrm{All}$ therefore belongs to $\mathrm M$ with $\sigma=K$.
+Corollary~\ref{cor:M} covers this reading as well, with only the
+long duration alternative possible. For the larger class in
+Theorem~\ref{thm:cutoff}, a search may abandon an unblocked target
+well before $L$. Such a branch contributes to $E^{\mathrm c}$
+without witnessing either a blocked draw or a long search.
